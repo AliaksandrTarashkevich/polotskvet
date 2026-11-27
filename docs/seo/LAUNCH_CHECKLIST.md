@@ -7,7 +7,7 @@ Written 17.11.2026, when the site got separate pages. The site is closed to inde
 The open questions are collected, ready to send, in `docs/ROMAN_QUESTIONS.md`. Before launch:
 
 - [x] Services at home confirmed by Alex on 17.11.2026 (list in `inputs/services.json`); ECG, microchipping, nail trimming and drips got their own pages.
-- [ ] Prices in BYN, at least «от»: add them to `/ceny`, the service pages and the FAQ; then `priceRange` may go into the practice node. Done so far: the call-out, 70 руб., at night 140 руб. (Alex, 17.11.2026), on `/ceny`, both home pages, `/uslugi`, `/voprosy` and the home-service pages.
+- [x] Prices in BYN: the price list from Alex (27.11.2026) is on `/ceny`, the service pages, the FAQ and the service cards. Still open: vaccination and online consultation prices, the night-tariff hours, a confirmation that the call is paid on top of services. `priceRange` may go into the practice node at launch.
 - [ ] Hours for calls and visits: add to `/kontakty`, the FAQ and `openingHoursSpecification`.
 - [ ] Species (now «кошки и собаки»), «профилактика» as the fifth profile, the second doctor.
 - [ ] Roman reads every page and confirms the texts.
@@ -15,23 +15,24 @@ The open questions are collected, ready to send, in `docs/ROMAN_QUESTIONS.md`. B
 
 ## 2. Design decisions
 
-- [ ] Home chosen: `/` (as approved, plus calls to action) or `/novaya` (links to every page). Keep one at `/`, delete the other file and `data-home` with the «Главная» switch in `preview.js`.
-- [ ] Style chosen (Спокойно / Смело / Игриво / Журнал): keep its rules in `public/assets/css/styles.css` without the `html[data-style="…"]` prefix, delete the other three.
-- [ ] Icon chosen: keep `logo-N.png` and `icon-N.png`, delete the other option and the `data-logo` switch rule in `site.css`; make `apple-touch-icon.png` (180×180) and a 32×32 favicon from the chosen icon.
-- [ ] Remove the preview bar from every page: `data-styles`, `data-icons`, `preview-head.js`, `preview.js`, `preview.css`.
-- [ ] Self-host the fonts (Literata, Golos Text; Caveat only if «Игриво» stays) in `public/assets/fonts/` and drop Google Fonts.
+- [x] Home chosen (27.11.2026): the new home is at `/`, `/novaya` redirects to it, the old home is deleted.
+- [x] Style chosen (27.11.2026): «Спокойно»; `styles.css` deleted, the profile chips from «Игриво» moved into `site.css`.
+- [x] Icon chosen (27.11.2026): icon 1; option 2 and the `data-logo` rule deleted.
+- [ ] Make `apple-touch-icon.png` (180×180) and a 32×32 favicon from icon 1 (browsers also ask for `/favicon.ico`, which does not exist).
+- [x] Preview bar removed from every page (27.11.2026).
+- [ ] Self-host the fonts (Literata, Golos Text; Caveat is no longer used) in `public/assets/fonts/` and drop Google Fonts.
 - [ ] Delete `public/concepts/` and the `/concepts/1plus` redirect in `vercel.json`.
 
 ## 3. Domain
 
-- [ ] Buy the domain (candidate `polotskvet.by`; availability and transliteration not checked) and connect it in Vercel. Keep `polotskvet.vercel.app` redirecting to it.
+- [ ] Domain: `polotskvet.by` already opens (27.11.2026), but from a server with ispmanager behind a password (Basic Auth), not from Vercel. Decide where it should point, connect it in Vercel or write down how the files get to that server, then keep `polotskvet.vercel.app` redirecting to it.
 - [ ] Check that the site opens from phones in Belarus (mobile operators and home Wi-Fi).
 
 ## 4. Open indexing (all in one change)
 
 - [ ] `<link rel="canonical" href="https://DOMAIN/…">` on every page, without `.html`.
 - [ ] JSON-LD: turn relative URLs (`"/"`, `"/vrach"`, `"/#practice"`, `"/assets/…"`) into full `https://DOMAIN/…` URLs.
-- [ ] `public/sitemap.xml` with every page except `404.html` (and except the home version that was not chosen), `lastmod` from the last commit that changed each page.
+- [ ] `public/sitemap.xml` with every page except `404.html`, `lastmod` from the last commit that changed each page.
 - [ ] `public/robots.txt`:
 
   ```

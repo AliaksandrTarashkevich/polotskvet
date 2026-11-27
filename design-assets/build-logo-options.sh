@@ -1,7 +1,8 @@
 #!/bin/zsh
-# Build the two logo options shown on the site (pre-launch «Иконка» choice) from the house icons Alex supplied on 17.11.2026.
-# Each option is the new icon plus the unchanged PolotskVet wordmark, cut from the current web logo.
-# Writes public/assets/brand/logo-N.png (header and footer) and icon-N.png (favicon and the preview-bar button).
+# Build the site logo from the house icons Alex supplied on 17.11.2026. Until 27.11.2026 the site offered two options
+# («Иконка» in the pre-launch bar); Alex chose icon 1, so only it is built. Add 2 to the loop to rebuild the other one.
+# The logo is the icon plus the unchanged PolotskVet wordmark, cut from the current web logo.
+# Writes public/assets/brand/logo-N.png (header and footer) and icon-N.png (favicon).
 # The sources in design-assets/icons/ are never modified.
 # Needs ffmpeg. Run from anywhere:  zsh design-assets/build-logo-options.sh
 #
@@ -29,7 +30,7 @@ typeset -A CROP
 CROP[1]=1025:915:114:172
 CROP[2]=1056:904:98:184
 
-for id in 1 2; do
+for id in 1; do
   ffmpeg -v error -y -i $SRC/icon-$id.png -i $WORDMARK -filter_complex \
     "[0]${CLEAN},crop=${CROP[$id]},${PRE},scale=-1:220:flags=lanczos,${POST},pad=w=iw+32:h=362:x=32:y=82:color=black@0[ic];[1]format=rgba,crop=816:362:248:0[wm];[ic][wm]hstack=inputs=2,format=rgba" \
     -frames:v 1 $OUT/logo-$id.png

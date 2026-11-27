@@ -21,6 +21,11 @@
       "source": "/concepts/1plus",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/novaya",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

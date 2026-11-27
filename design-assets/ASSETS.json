@@ -92,14 +92,14 @@
       {
         "option": "2",
         "original": "design-assets/icons/icon-2.png",
-        "logo": "public/assets/brand/logo-2.png",
-        "icon": "public/assets/brand/icon-2.png",
+        "logo": "not built since 2026-11-27 (git history: public/assets/brand/logo-2.png)",
+        "icon": "not built since 2026-11-27 (git history: public/assets/brand/icon-2.png)",
         "drawing": "Dark navy house outline with a window, a blue swoosh, a navy cat silhouette and an outlined dog head"
       }
     ],
-    "processing": "design-assets/build-logo-options.sh (ffmpeg): alpha clean-up, crop, premultiplied scaling. Each logo is the icon plus the unchanged PolotskVet wordmark cut from public/assets/brand/polotskvet-logo.png; each icon is a 128x128 square used as the favicon and the preview-bar button.",
-    "usedOn": "Every page since 17.11.2026: header and footer logo and the favicon, picked with «Иконка» in the pre-launch bar. The old red-paw logo files stay in public/assets/brand/ for history.",
-    "status": "Options for review, nothing approved yet."
+    "processing": "design-assets/build-logo-options.sh (ffmpeg): alpha clean-up, crop, premultiplied scaling. Each logo is the icon plus the unchanged PolotskVet wordmark cut from public/assets/brand/polotskvet-logo.png; each icon is a 128x128 square used as the favicon. Since 2026-11-27 the script builds option 1 only.",
+    "usedOn": "Every page: header and footer logo and the favicon. From 17.11.2026 viewers picked between both options with «Иконка» in the pre-launch bar; since 27.11.2026 only option 1 is used. The old red-paw logo files stay in public/assets/brand/ for history.",
+    "status": "Option 1 chosen by Alex on 2026-11-27 («иконка — первая дефолтная»); the pre-launch bar was removed the same day."
   },
   "productionPhotos": {
     "addedAt": "2026-11-17",

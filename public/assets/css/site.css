@@ -1,6 +1,7 @@
 /* PolotskVet — site styles, built on the 1+ assembly (concept 1 with pieces of 3, 4 and 5, chosen 15.11.2026).
-   Palette «Один цвет: синий» (Alex, 17.11.2026). The four style variants live in styles.css and the
-   pre-launch style/icon bar in preview.css. Pages are plain static HTML: no framework, no build step. */
+   Palette «Один цвет: синий» (Alex, 17.11.2026). Final choice 27.11.2026 (Alex): style «Спокойно» (this file),
+   icon 1, the profile chips from «Игриво»; the other styles and the preview bar are in git history (69722e0).
+   Pages are plain static HTML: no framework, no build step. */
 
 :root{
   --paper:#F5F7FB;--paper-2:#E8EEF7;--card:#FFFFFF;--ink:#111A2B;--ink-2:#4A586D;--line:#D6DEEB;
@@ -9,8 +10,8 @@
 
 /* ---------- reset ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--pv-h,0px) + var(--hd-h,72px) + 16px)}
-body{margin:0;padding-top:var(--pv-h,0px);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hd-h,72px) + 16px)}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 /* body's overflow is handed to the viewport, and phones still zoom out to fit wider content; clipping main keeps rotated decorations from widening the page */
 main{overflow-x:clip}
 h1,h2,h3,h4,p,figure,blockquote,dl,dd,ul,ol{margin:0;padding:0}
@@ -99,12 +100,10 @@ h1 em,h2 em,.statement em{font-style:italic;font-weight:400;color:var(--cta)}
 .lead{max-width:34em;font-size:1.19rem;line-height:1.55;color:var(--ink-2)}
 
 /* header */
-.hd{position:sticky;z-index:20;top:var(--pv-h,0px);background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:saturate(1.2) blur(12px);backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--line)}
+.hd{position:sticky;z-index:20;top:0;background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:saturate(1.2) blur(12px);backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--line)}
 .hd-in{display:flex;align-items:center;gap:32px;height:var(--hd-h)}
 .logo{flex:none}
 .logo img{width:auto;height:62px;margin:-12px 0 -12px -6px}
-/* logo options (17.11.2026): «Иконка» in the preview bar sets data-icon before first paint; without JS, option 1 */
-html:not([data-icon="2"]) .logo img[data-logo="2"],html[data-icon="2"] .logo img[data-logo="1"]{display:none}
 .nav{display:flex;gap:30px;margin-left:auto;font-size:.95rem}
 .nav a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s}
 .nav a:hover{border-color:currentColor}
@@ -174,7 +173,10 @@ html:not([data-icon="2"]) .logo img[data-logo="2"],html[data-icon="2"] .logo img
 .polaroid figcaption{padding:14px 4px 2px;text-align:center;font:italic 400 1.2rem/1.25 var(--serif);color:var(--ink)}
 .doctor h2{margin:6px 0 18px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.tags li{padding:8px 15px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:.94rem;font-weight:600}
+/* the profile chips as stickers: outline, offset shadow, a slight turn (from «Игриво», Alex, 27.11.2026) */
+.tags li{padding:8px 15px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink),2px 3px 0 var(--ink);font-size:.94rem;font-weight:600}
+.tags li:nth-child(odd){rotate:-2deg}
+.tags li:nth-child(even){rotate:1.6deg}
 .ticks{margin-top:18px}
 .ticks li{position:relative;padding:11px 0 11px 34px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 22%,transparent)}
 .ticks li:last-child{border-bottom:0}
@@ -414,17 +416,21 @@ a.cd-row span{color:var(--ink);font-weight:600}
 }
 /* the current page in the menu */
 .nav a[aria-current]{color:var(--cta)}
-/* the approved home (17.11.2026): a row of calls to action, and its one-line footer */
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:26px}
-.ft.ft-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-block:20px 40px;border-top:0;font-size:.88rem}
-.ft.ft-line .logo img{height:62px;margin:-12px 0 -12px -6px}
-@media (max-width:900px){
-  .ft.ft-line{flex-direction:column;align-items:flex-start}
-  .ft.ft-line .logo img{height:54px;margin:-10px 0 -10px -5px}
-}
 /* services as a 3×3 grid (17.11.2026); «не знаете, что нужно?» becomes a wide strip under it */
 .svc.ask-wide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center;margin-top:18px;padding:26px 30px}
 .svc.ask-wide h3{margin:8px 0 6px}
 .svc.ask-wide p:not(.note){margin-bottom:0}
 .svc.ask-wide .btn{margin-top:0}
 @media (max-width:760px){.svc.ask-wide{grid-template-columns:1fr;padding:24px}}
+
+/* the price list on /ceny (Alex, 27.11.2026): groups in two columns, the service on the left, the price on the right */
+.prices{padding-block:clamp(28px,4vw,48px) clamp(8px,2vw,24px);border-top:1px solid var(--line)}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,72px);align-items:start}
+.pg{padding-bottom:clamp(28px,3.4vw,40px)}
+.pg h3{margin-bottom:4px;font-size:1.3rem}
+.pt{width:100%;border-collapse:collapse}
+.pt th,.pt td{padding:11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.pt th{padding-right:20px;font-weight:400;line-height:1.45}
+.pt td{text-align:right;white-space:nowrap;font-weight:600}
+.pt td.ask{font-weight:400;color:var(--ink-2)}
+@media (max-width:900px){.pcols{grid-template-columns:1fr}}

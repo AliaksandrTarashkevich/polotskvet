@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-styles="calm bold play mag" data-icons="1 2" data-home="old">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,15 +8,11 @@
 <meta name="description" content="Ветеринарный врач на дом: выезд на дом к питомцам в Полоцке, Новополоцке и окрестностях, онлайн-консультации. Основной врач — Роман Чертопалов. Телефон +375 33 649-17-75, Telegram @romuluslll.">
 <link rel="icon" type="image/png" sizes="128x128" href="/assets/brand/icon-1.png">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/preview-head.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Golos+Text:wght@400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/styles.css">
-<link rel="stylesheet" href="/assets/css/preview.css">
 <script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/preview.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,12 +65,13 @@
 
 <header class="hd">
   <div class="wrap hd-in">
-    <a class="logo" href="#top" aria-label="PolotskVet — в начало страницы"><img data-logo="1" src="/assets/brand/logo-1.png" alt="PolotskVet" width="1094" height="362"><img data-logo="2" src="/assets/brand/logo-2.png" alt="PolotskVet" width="1105" height="362"></a>
+    <a class="logo" href="/" aria-label="PolotskVet — на главную"><img src="/assets/brand/logo-1.png" alt="PolotskVet" width="1094" height="362"></a>
     <nav class="nav" id="nav" aria-label="Разделы сайта">
-      <a href="#doctor">Врач</a>
-      <a href="#services">Услуги</a>
-      <a href="#visit">Как проходит визит</a>
-      <a href="#faq">Вопросы</a>
+      <a href="/vrach">Врач</a>
+      <a href="/uslugi">Услуги</a>
+      <a href="/ceny">Цены</a>
+      <a href="/voprosy">Вопросы</a>
+      <a href="/kontakty">Контакты</a>
     </nav>
     <button class="btn btn-cta hd-cta" type="button" data-contact>Вызвать врача</button>
     <button class="menu-btn" type="button" data-menu aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
@@ -89,27 +86,18 @@
       <p class="lead">Мы осматриваем питомцев на&nbsp;дому&nbsp;— в&nbsp;знакомой обстановке, без переноски и&nbsp;очереди. Когда ехать не&nbsp;обязательно, консультируем онлайн.</p>
       <div class="actions">
         <button class="btn btn-cta" type="button" data-contact>Вызвать врача</button>
-        <a class="link-arrow" href="#online">Онлайн-консультация</a>
-        <a class="link-arrow tel" href="tel:+375336491775">+375 33 649-17-75</a>
+        <a class="link-arrow" href="/uslugi/onlajn-konsultaciya">Онлайн-консультация</a>
       </div>
       <dl class="facts">
         <div><dt>8 лет</dt><dd>ветеринарной практики</dd></div>
-        <div><dt>5 профилей</dt><dd>терапия, кардиология, нефроурология, УЗИ‑диагностика, профилактика</dd></div>
         <div><dt>3 года</dt><dd>в&nbsp;клинике «Девять жизней», Минск</dd></div>
+        <div><dt>5 профилей</dt><dd>терапия, кардиология, нефроурология, УЗИ‑диагностика, профилактика</dd></div>
       </dl>
     </div>
     <figure class="hero-photo">
       <img src="/assets/photos/roman-portrait.jpg" alt="Ветеринарный врач Роман Чертопалов со стетоскопом и медицинской сумкой" width="853" height="1280" fetchpriority="high">
       <span class="chip">8 лет практики</span>
       <figcaption><b>Роман Чертопалов</b><span>ветеринарный врач</span></figcaption>
-      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="58" fill="currentColor"/>
-        <g class="ring">
-          <path id="stamp-ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/>
-          <text><textPath href="#stamp-ring">8 лет практики · выезд на дом · </textPath></text>
-        </g>
-        <g class="paw"><ellipse cx="47" cy="57" rx="4.6" ry="5.8"/><ellipse cx="55.5" cy="49" rx="4.6" ry="5.8"/><ellipse cx="64.5" cy="49" rx="4.6" ry="5.8"/><ellipse cx="73" cy="57" rx="4.6" ry="5.8"/><path d="M60 59c-7 0-12 6-12 11 0 4 3 6 6.5 6 2 0 3.5-1.4 5.5-1.4s3.5 1.4 5.5 1.4c3.5 0 6.5-2 6.5-6 0-5-5-11-12-11z"/></g>
-      </svg>
     </figure>
   </section>
 
@@ -158,6 +146,7 @@
         <ul class="ticks">
           <li><b>8 лет</b> ветеринарной практики</li>
           <li><b>3 года</b> в&nbsp;клинике «Девять жизней», Минск</li>
+          <li>Образование: <b>Витебская государственная академия ветеринарной медицины</b></li>
           <li>Исполнял обязанности <b>главного врача</b></li>
           <li><b>Pet‑friendly</b> приём и&nbsp;доказательная медицина</li>
         </ul>
@@ -165,7 +154,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3"/><path d="M15.5 5.2a3.2 3.2 0 0 1 0 5.6M17.6 14.6c1.6.8 2.6 2.4 2.9 4.9"/></svg>
           <span><b>Если Роман занят,</b> к&nbsp;вам может приехать другой ветеринарный врач. Кто приедет, согласуем при записи.</span>
         </p>
-        <div class="cta-row"><button class="btn btn-cta" type="button" data-contact="Запись к врачу">Записаться к&nbsp;врачу</button></div>
+        <a class="more" href="/vrach">Подробнее о&nbsp;враче</a>
       </div>
     </div>
   </section>
@@ -176,7 +165,7 @@
         <p class="eyebrow">Помощь питомцам</p>
         <h2>Что можно сделать дома</h2>
       </div>
-      <p>Осмотр, профилактика и&nbsp;назначенные процедуры&nbsp;— в&nbsp;привычной для питомца обстановке. Нужную помощь и&nbsp;условия выезда согласуем перед записью.</p>
+      <p>Осмотр, профилактика и&nbsp;назначенные процедуры&nbsp;— в&nbsp;привычной для питомца обстановке. Цены услуг указаны без вызова врача. Нужную помощь и&nbsp;условия выезда согласуем перед записью.</p>
     </div>
     <figure class="svc-photo" data-rv><img src="/assets/photos/gen-cat-steth.jpg" alt="Ветеринарный врач слушает полосатую кошку стетоскопом дома на столе" width="1536" height="1024" loading="lazy"></figure>
     <div class="grid">
@@ -196,37 +185,37 @@
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6"/><path d="M10 3.5v9.8l-3.6 5.4a1.2 1.2 0 0 0 1 1.8h9.2a1.2 1.2 0 0 0 1-1.8L14 13.3V3.5"/><path d="M8.3 15.5h7.4"/></svg></span>
         <h3><a href="/uslugi/analizy">Анализы</a></h3>
         <p>Взятие крови на&nbsp;дому. Перечень исследований и&nbsp;подготовку согласуем перед выездом.</p>
-        <span class="pill">цена уточняется</span>
+        <span class="pill">взятие крови 30&nbsp;руб.</span>
       </article>
       <article class="svc" data-rv>
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2c-4.6-3-7.5-5.9-7.5-9.5A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.5 2.5c0 3.6-2.9 6.5-7.5 9.5Z"/><path d="M7.6 12.4h2.3l1.2-2.2 1.9 4 1.1-1.8h2.3"/></svg></span>
         <h3><a href="/uslugi/ekg">ЭКГ</a></h3>
         <p>Электрокардиограмма на&nbsp;дому, без поездки в&nbsp;клинику. Кардиология&nbsp;— одно из&nbsp;направлений врача.</p>
-        <span class="pill">цена уточняется</span>
+        <span class="pill">60&nbsp;руб.</span>
       </article>
       <article class="svc" data-rv style="--d:.06s">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></svg></span>
         <h3><a href="/uslugi/chipirovanie">Чипирование</a></h3>
         <p>Установка микрочипа, по&nbsp;которому питомца можно опознать. Условия согласуем при записи.</p>
-        <span class="pill">цена уточняется</span>
+        <span class="pill">60&nbsp;руб.</span>
       </article>
       <article class="svc" data-rv style="--d:.12s">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.6"/><circle cx="6.5" cy="17.5" r="2.6"/><path d="M8.6 8.1 20 17.5M8.6 15.9 20 6.5"/></svg></span>
         <h3><a href="/uslugi/strizhka-kogtej">Стрижка когтей</a></h3>
         <p>Стрижка когтей дома, где питомцу спокойнее, без поездки и&nbsp;очереди.</p>
-        <span class="pill">цена уточняется</span>
+        <span class="pill">30&nbsp;руб.</span>
       </article>
       <article class="svc" data-rv>
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8v8.5a4 4 0 0 1-8 0V3.5Z"/><path d="M8 8.5h8"/><path d="M12 16v2.3a2.2 2.2 0 0 0 2.2 2.2h2.3"/></svg></span>
         <h3><a href="/uslugi/kapelnicy">Капельницы</a></h3>
         <p>Капельницы по&nbsp;назначению врача&nbsp;— дома, в&nbsp;привычной для питомца обстановке.</p>
-        <span class="pill">цена уточняется</span>
+        <span class="pill">50&nbsp;руб.</span>
       </article>
       <article class="svc" data-rv style="--d:.06s">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>
         <h3><a href="/uslugi/procedury">Лечебные манипуляции</a></h3>
         <p>Назначенные врачом процедуры и&nbsp;уход на&nbsp;дому, например уколы.</p>
-        <span class="pill">цена уточняется</span>
+        <span class="pill">от&nbsp;10&nbsp;руб.</span>
       </article>
       <article class="svc on" id="online" data-rv style="--d:.12s">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.8A2.8 2.8 0 0 1 7.8 4h8.4A2.8 2.8 0 0 1 19 6.8v5.4a2.8 2.8 0 0 1-2.8 2.8h-4.9L7 18.5V15a2.8 2.8 0 0 1-2-2.8V6.8Z"/><path d="M9 9.5h6M9 12h3.5"/></svg></span>
@@ -243,6 +232,7 @@
       </div>
       <button class="btn btn-inv" type="button" data-contact>Спросить врача</button>
     </article>
+    <a class="more" href="/uslugi">Все услуги и&nbsp;условия</a>
   </section>
 
   <section class="visit" id="visit">
@@ -257,7 +247,7 @@
           <li><div><h3>Врач приедет на&nbsp;приём</h3><p>Осмотрит питомца, проведёт согласованные процедуры и&nbsp;объяснит дальнейшие действия.</p></div></li>
         </ol>
         <div class="prep"><b>Что подготовить</b>Ветеринарный паспорт, предыдущие назначения и&nbsp;результаты обследований. Выберите спокойное, хорошо освещённое место.</div>
-        <div class="cta-row"><button class="btn btn-cta" type="button" data-contact="Вызов на дом">Вызвать врача на&nbsp;дом</button><a class="link-arrow tel" href="tel:+375336491775">+375 33 649-17-75</a></div>
+        <a class="more" href="/uslugi/vyzov-veterinara-na-dom">Подробнее о&nbsp;вызове на&nbsp;дом</a>
       </div>
     </div>
   </section>
@@ -273,6 +263,7 @@
       <h3>Полоцк, Новополоцк и&nbsp;окрестности</h3>
       <p>Более дальние адреса, возможность визита и&nbsp;стоимость дороги согласуем заранее.</p>
       <div class="towns"><span>Полоцк</span><span>Новополоцк</span><span>Полоцкий район</span><span>ближайшие населённые пункты</span></div>
+      <a class="more" href="/zona-vyezda">Куда выезжает врач</a>
     </article>
   </section>
 
@@ -280,9 +271,10 @@
     <div data-rv>
       <p class="eyebrow">Перед записью</p>
       <h2>Частые вопросы</h2>
+      <a class="more" href="/voprosy">Все вопросы и&nbsp;ответы</a>
     </div>
     <div data-rv style="--d:.08s">
-      <details><summary>Сколько стоит вызов?</summary><p>Вызов врача на&nbsp;дом&nbsp;— 70&nbsp;руб., ночью&nbsp;— 140&nbsp;руб. Остальное зависит от&nbsp;адреса и&nbsp;необходимой помощи: осмотр, процедуры, препараты и&nbsp;расходные материалы. Итоговую сумму и&nbsp;возможные доплаты обсудим перед записью.</p></details>
+      <details><summary>Сколько стоит вызов?</summary><p>Вызов врача на&nbsp;дом и&nbsp;консультация&nbsp;— 70&nbsp;руб., ночью&nbsp;— 100&nbsp;руб. Процедуры, анализы и&nbsp;другие услуги оплачиваются отдельно, по&nbsp;прейскуранту. Итоговую сумму и&nbsp;возможные доплаты обсудим перед записью. <a href="/ceny">Цены на&nbsp;все услуги</a>.</p></details>
       <details><summary>Можно получить консультацию онлайн?</summary><p>Да. Онлайн-консультацию можно согласовать при записи. Если ситуации нужен очный осмотр, дальнейший формат помощи обсуждается с&nbsp;врачом.</p></details>
       <details><summary>Что подготовить к&nbsp;приезду врача?</summary><p>Ветеринарный паспорт, предыдущие назначения и&nbsp;результаты обследований. Подготовку к&nbsp;конкретной процедуре уточнит врач.</p></details>
       <details><summary>Все&nbsp;ли процедуры можно провести дома?</summary><p>Нет. Некоторые исследования и&nbsp;лечение требуют оборудования клиники. Перед записью обсудите с&nbsp;врачом, подходит&nbsp;ли выезд для вашей ситуации.</p></details>
@@ -290,12 +282,6 @@
   </section>
 
   <section class="contact wrap" id="contact" data-rv>
-    <svg class="peek" viewBox="0 0 120 74" aria-hidden="true">
-      <path fill="currentColor" d="M14 74V46c0-16 6-24 14-28L24 2l18 11c5-2 11-3 18-3s13 1 18 3L96 2l-4 16c8 4 14 12 14 28v28z"/>
-      <ellipse cx="45" cy="44" rx="9" ry="10" fill="#fff"/><ellipse cx="75" cy="44" rx="9" ry="10" fill="#fff"/>
-      <circle class="pupil" cx="45" cy="45" r="4.6" fill="#1B1B1B"/><circle class="pupil" cx="75" cy="45" r="4.6" fill="#1B1B1B"/>
-      <path d="M55 57l5 3.5 5-3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
     <div>
       <h2>Расскажите, что беспокоит <em>питомца</em></h2>
       <p>Назовите город и&nbsp;адрес, возраст животного и&nbsp;причину обращения. Обсудим, подходит&nbsp;ли выезд или лучше начать с&nbsp;онлайн-консультации.</p>
@@ -307,17 +293,37 @@
   </section>
 </main>
 
-<footer class="ft ft-line wrap">
-  <a class="logo" href="#top" aria-label="PolotskVet — в начало страницы"><img data-logo="1" src="/assets/brand/logo-1.png" alt="PolotskVet" width="1094" height="362" loading="lazy"><img data-logo="2" src="/assets/brand/logo-2.png" alt="PolotskVet" width="1105" height="362" loading="lazy"></a>
-  <p>Полоцк, Новополоцк и&nbsp;окрестности · выездная практика и&nbsp;онлайн-консультации</p>
-  <p>© 2026 ПолоцкВет · Роман Чертопалов</p>
+<footer class="ft wrap">
+  <div class="ft-about">
+    <a class="logo" href="/" aria-label="PolotskVet — на главную"><img src="/assets/brand/logo-1.png" alt="PolotskVet" width="1094" height="362" loading="lazy"></a>
+    <p>Выездная ветеринарная практика: выезд на&nbsp;дом в&nbsp;Полоцке, Новополоцке и&nbsp;окрестностях, онлайн-консультации. Основной врач&nbsp;— Роман Чертопалов.</p>
+  </div>
+  <div>
+    <p class="ft-h">Разделы</p>
+    <ul>
+      <li><a href="/vrach">Врач</a></li>
+      <li><a href="/uslugi">Услуги</a></li>
+      <li><a href="/ceny">Цены</a></li>
+      <li><a href="/zona-vyezda">Куда выезжает врач</a></li>
+      <li><a href="/voprosy">Вопросы и&nbsp;ответы</a></li>
+      <li><a href="/kontakty">Контакты</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="ft-h">Связаться</p>
+    <ul>
+      <li><a class="tel" href="tel:+375336491775">+375 33 649-17-75</a></li>
+      <li><a href="https://t.me/romuluslll" target="_blank" rel="noopener">Telegram: @romuluslll</a></li>
+      <li>Полоцк, Новополоцк и&nbsp;окрестности</li>
+    </ul>
+  </div>
+  <p class="ft-note"><span>© 2026 ПолоцкВет · Роман Чертопалов</span><span>Выезд на&nbsp;дом и&nbsp;онлайн-консультации</span></p>
 </footer>
 
 <div class="mbar">
   <a class="m1" href="tel:+375336491775">Позвонить</a>
   <a class="m2" href="https://t.me/romuluslll" target="_blank" rel="noopener">Написать</a>
 </div>
-
 
 </body>
 </html>

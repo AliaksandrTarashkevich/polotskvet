@@ -1,5 +1,4 @@
-/* PolotskVet: mobile menu, the contact dialog (phone and Telegram), scroll reveal and, in the «Игриво» style,
-   the cat over the contact block that follows the pointer with its eyes. Contacts: Alex, 17.11.2026. */
+/* PolotskVet: mobile menu, the contact dialog (phone and Telegram) and scroll reveal. Contacts: Alex, 17.11.2026. */
 (function () {
   var d = document.documentElement;
   var PHONE = '+375336491775', PHONE_TEXT = '+375 33 649-17-75';
@@ -65,19 +64,5 @@
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* «Игриво»: the cat over the contact block follows the pointer with its eyes (mouse only, not with reduced motion) */
-  var peek = document.querySelector('.peek');
-  if (peek && window.matchMedia && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var pupils = peek.querySelectorAll('.pupil');
-    addEventListener('pointermove', function (e) {
-      if (d.getAttribute('data-style') !== 'play') return;
-      var r = peek.getBoundingClientRect(), k = r.width / 120;
-      pupils.forEach(function (p) {
-        var a = Math.atan2(e.clientY - (r.top + p.cy.baseVal.value * k), e.clientX - (r.left + p.cx.baseVal.value * k));
-        p.setAttribute('transform', 'translate(' + (Math.cos(a) * 3.6).toFixed(2) + ' ' + (Math.sin(a) * 3.6).toFixed(2) + ')');
-      });
-    }, { passive: true });
   }
 })();

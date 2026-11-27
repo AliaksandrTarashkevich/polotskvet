@@ -12,8 +12,7 @@ The site stays closed to indexing until launch (see `docs/seo/LAUNCH_CHECKLIST.m
 
 | URL | File | Main question |
 |---|---|---|
-| `/` | `public/index.html` | Home as Alex approved it (the 1+ assembly) plus calls to action; design and copy stay as approved |
-| `/novaya` | `public/novaya.html` | The new home with links to every page, shown next to `/` with the «Главная» switch in the bar until Alex picks one |
+| `/` | `public/index.html` | Home with links to every page (the former `/novaya`, chosen by Alex on 27.11.2026; `/novaya` redirects here) |
 | `/vrach` | `public/vrach.html` | Who is the doctor: education, experience, profiles, approach |
 | `/uslugi` | `public/uslugi.html` | What can be done at home and online |
 | `/uslugi/vyzov-veterinara-na-dom` | `public/uslugi/vyzov-veterinara-na-dom.html` | **Reference page.** How a home visit works |
@@ -25,7 +24,7 @@ The site stays closed to indexing until launch (see `docs/seo/LAUNCH_CHECKLIST.m
 | `/uslugi/strizhka-kogtej` | `public/uslugi/strizhka-kogtej.html` | Nail trimming at home |
 | `/uslugi/kapelnicy` | `public/uslugi/kapelnicy.html` | Drips (IV) at home, as prescribed |
 | `/uslugi/procedury` | `public/uslugi/procedury.html` | «Лечебные манипуляции» at home (the URL stays from the old «Лечебные процедуры») |
-| `/ceny` | `public/ceny.html` | How much a visit costs and what the price is made of |
+| `/ceny` | `public/ceny.html` | The price list of all services and what the price of a visit is made of |
 | `/zona-vyezda` | `public/zona-vyezda.html` | Where the doctor travels |
 | `/voprosy` | `public/voprosy.html` | All questions and answers |
 | `/kontakty` | `public/kontakty.html` | Phone, Telegram, what to tell when booking |
@@ -39,9 +38,9 @@ Copy from the reference page `public/uslugi/vyzov-veterinara-na-dom.html`, verba
 
 - the whole `<head>` except `<title>`, `<meta name="description">` and the JSON-LD block;
 - `<header>`; set `aria-current="page"` on the menu link of the page itself, `aria-current="true"` on the section link for a child page (all `/uslugi/*` pages mark «Услуги»), nothing on the other links;
-- the contact block (`<section class="contact wrap" id="contact" data-rv>` with the cat `svg.peek`), the `<footer>` and the `.mbar` bar. The contact block heading and paragraph may change to fit the page; the two buttons stay as they are.
+- the contact block (`<section class="contact wrap" id="contact" data-rv>`), the `<footer>` and the `.mbar` bar. The contact block heading and paragraph may change to fit the page; the two buttons stay as they are.
 
-`<html lang="ru" data-styles="calm bold play mag" data-icons="1 2">` stays on every page: the preview bar lets viewers choose the style and the logo icon until launch.
+Every page starts with `<html lang="ru">`. The preview bar for the style and the logo icon was removed on 27.11.2026: the site uses the «Спокойно» style and icon 1 (`/assets/brand/logo-1.png`, favicon `icon-1.png`).
 
 Inside `<main>`, in this order:
 
@@ -54,7 +53,7 @@ Inside `<main>`, in this order:
 
 No «Обновлено» date line (Alex, 17.11.2026).
 
-Components in `public/assets/css/site.css` you may use inside `.body` or as sections: `ul.dots` (bullets), `ul.ticks` (check marks), `ol.steps` (numbered steps with `h3` + `p`), `div.tiles` (plain cards: `<div><b>…</b><span>…</span></div>`), `div.reach` (big contact cards, links), `div.gallery` (photos: `<figure><div class="ph"><img></div><figcaption><b>…</b>…</figcaption></figure>`), `div.towns` (chips), `.grid` with `article.svc` cards (as on the home page: `h3 > a` makes the whole card a link), `p.note`, `a.more`, `.eyebrow`, `.lead`. All four styles already handle them. Do not add inline styles or new CSS; if a page needs something missing, say so in your report.
+Components in `public/assets/css/site.css` you may use inside `.body` or as sections: `ul.dots` (bullets), `ul.ticks` (check marks), `ol.steps` (numbered steps with `h3` + `p`), `div.tiles` (plain cards: `<div><b>…</b><span>…</span></div>`), `div.reach` (big contact cards, links), `div.gallery` (photos: `<figure><div class="ph"><img></div><figcaption><b>…</b>…</figcaption></figure>`), `div.towns` (chips), `.grid` with `article.svc` cards (as on the home page: `h3 > a` makes the whole card a link), `p.note`, `a.more`, `.eyebrow`, `.lead`, and the price list on `/ceny` (`section.prices` with `div.pcols` > `div.pg` > `h3` + `table.pt`, rows `<tr><th scope="row">…</th><td>…</td></tr>`). `site.css` styles all of them. Do not add inline styles or new CSS; if a page needs something missing, say so in your report.
 
 ## Facts you may use
 
@@ -74,7 +73,11 @@ Only these. If a sentence needs anything else, leave it out and list it as a que
 - Животные: кошки, собаки и другие домашние питомцы, например попугаи и хомяки (Alex, 17.11.2026: «не обязательно кошки и собаки, ещё же есть попугаи, хомяки и т. д.»). In general text say «питомцы» or «домашние животные»; never write or imply that only cats and dogs are seen. A service page may name cats and dogs where that is the usual case (vaccination), without «только».
 - Телефон: +375 33 649-17-75, link `tel:+375336491775`. Telegram: @romuluslll, link `https://t.me/romuluslll` with `target="_blank" rel="noopener"`.
 - Запись: назовите город и адрес, возраст животного и причину обращения. Возможность выезда, время визита и стоимость согласуем при записи.
-- Вызов врача на дом — 70 руб., ночной вызов — 140 руб. (Alex, 17.11.2026: «цена за вызов 70р», «ночной вызов 140р»). Write it «Вызов врача на&nbsp;дом&nbsp;— 70&nbsp;руб., ночью&nbsp;— 140&nbsp;руб.» («Вызов врача на&nbsp;дом стоит 70&nbsp;руб., ночью&nbsp;— 140&nbsp;руб., остальное…» inside a sentence; «вызов от&nbsp;70&nbsp;руб.» on the pill of the «Осмотр и консультация» card). The hours that count as night are not known: never write them. Остальное зависит от адреса и необходимой помощи: осмотр, процедуры, препараты и расходные материалы. Итоговую сумму и возможные доплаты обсуждаем перед записью. Whether the exam is included in the 70 руб. is not confirmed: never write that it is. No other prices yet: no other numbers, no «от … BYN», no «недорого».
+- Prices: the price list Alex sent on 27.11.2026 (Google Keep «Прейскурант»); every item is in `inputs/practice.json` → `priceList` and on `/ceny`. Use only those numbers, no «недорого».
+  - The call: «Вызов врача на&nbsp;дом и&nbsp;консультация&nbsp;— 70&nbsp;руб., ночью&nbsp;— 100&nbsp;руб.» (one item in the list; «вызов от&nbsp;70&nbsp;руб.» on the pill of the «Осмотр и консультация» card). Do not claim a full exam is included beyond «консультация». The hours that count as night are not known: never write them.
+  - A service page gives the service's own price and says the call is paid separately: «Вызов врача и&nbsp;консультация оплачиваются отдельно: 70&nbsp;руб., ночью&nbsp;— 100&nbsp;руб.» The exception is the cat castration, whose price includes the call and anaesthesia. That the call is paid on top of every other service is our reading of the note (only the castration says «выезд включен»): Roman should confirm it.
+  - No price yet: vaccination (three Nobivac items: «Цену вакцинации уточните при записи», «уточняйте» in the list) and the online consultation («стоимость уточняется при записи»).
+  - Travel to distant addresses, drugs and materials are not in the list: «Итоговую сумму и&nbsp;возможные доплаты называем перед записью.» Link to the list as «Цены на&nbsp;все услуги» (`/ceny`).
 - Онлайн-консультация (confirmed): расскажите, что беспокоит питомца, и покажите назначения или результаты обследований; обсудим следующие шаги и необходимость очного приёма. The channel (call, chat, video) and the price are not confirmed: «способ связи и стоимость уточняются при записи».
 - Подготовка к визиту: ветеринарный паспорт, предыдущие назначения и результаты обследований; спокойное, хорошо освещённое место. Подготовку к конкретной процедуре уточнит врач.
 - Ограничения: возможности домашнего приёма ограничены; некоторые исследования и лечение требуют оборудования клиники; перед записью обсудим, подходит ли выезд.
@@ -82,11 +85,11 @@ Only these. If a sentence needs anything else, leave it out and list it as a que
 
 ### Services at home (confirmed by Alex, 17.11.2026)
 
-«Осмотр, вакцинация, анализы, ЭКГ, чипирование, стрижка когтей, капельницы, лечебные манипуляции — это услуги», plus the online consultation. Write them as services we provide; the conditions, timing and preparation are agreed when booking. Still no medical specifics: no vaccine names or schedules, no list of lab tests, lab names or turnaround times, no fasting rules, no drug names or doses, no microchip registration procedure (not confirmed), no claims about what an ECG will diagnose. ECG may be linked to the main doctor's cardiology profile. Drips and manipulations are «по назначению врача». Ultrasound at home is not on the list: never offer it.
+«Осмотр, вакцинация, анализы, ЭКГ, чипирование, стрижка когтей, капельницы, лечебные манипуляции — это услуги», plus the online consultation. Write them as services we provide; the conditions, timing and preparation are agreed when booking. Still no medical specifics beyond the price list: vaccine, test and drug names only as the price list writes them, with their price; no vaccination schedules, lab names or turnaround times, no fasting rules, no doses, no microchip registration procedure (not confirmed), no claims about what an ECG will diagnose. ECG may be linked to the main doctor's cardiology profile. Drips and manipulations are «по назначению врача». Ultrasound at home is not on the list: never offer it.
 
 ### Never
 
-Prices other than the call-out (70 руб., at night 140 руб.), opening hours, «24/7», «круглосуточно», arrival times («приедем за 30 минут»), years of graduation, certificates, number of patients, ratings, reviews, testimonials, guarantees, «лучший», «лучшие в городе», another clinic's address or brand, a fake office address, emergency promises, promises about diagnoses or treatment results. No mass pages for villages or streets.
+Prices that are not in the price list, the night-tariff hours, opening hours, «24/7», «круглосуточно», arrival times («приедем за 30 минут»), years of graduation, certificates, number of patients, ratings, reviews, testimonials, guarantees, «лучший», «лучшие в городе», another clinic's address or brand, a fake office address, emergency promises, promises about diagnoses or treatment results. No mass pages for villages or streets.
 
 ## Copy
 
